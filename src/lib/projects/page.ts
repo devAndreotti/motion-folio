@@ -64,7 +64,7 @@ export const projectsIndex = (cases: CuratedProject[]) => JSON.stringify({ slugs
 export function extendSitemapWithCases(sitemap: string, cases: CuratedProject[]): string {
   if (!sitemap.includes('</urlset>')) throw new Error('projects: sitemap.xml has no </urlset>');
   const entries = cases
-    .map((c) => `  <url>\n    <loc>${caseUrl(c.slug)}</loc>\n    <changefreq>yearly</changefreq>\n  </url>\n`)
+    .map((c) => `  <url>\n    <loc>${caseUrl(c.slug)}</loc>\n    <changefreq>yearly</changefreq>\n    <image:image><image:loc>${escapeHtml(`${SITE}/${c.image.replace(/^\.\//, '')}`)}</image:loc></image:image>\n  </url>\n`)
     .join('');
   return sitemap.replace('</urlset>', `${entries}</urlset>`);
 }
