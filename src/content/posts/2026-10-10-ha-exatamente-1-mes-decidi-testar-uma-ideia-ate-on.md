@@ -11,7 +11,7 @@ draft: false
 
 Decidi testar uma ideia que parecia improvável: até onde seria possível ir criando um jogo 3D autoral combinando ferramentas modernas de desenvolvimento, modelos de IA generativa para prototipagem rápida e motores open source.
 
-O que começou como um experimento de fim de semana transformou-se no meu projeto mais ambicioso: **Memory Apartment**.
+O que começou como um experimento de fim de semana transformou-se no meu projeto mais ambicioso: **[Memory Apartment](https://memoryapartment.com/)**.
 
 ## O encontro entre narrativa e desenvolvimento
 
