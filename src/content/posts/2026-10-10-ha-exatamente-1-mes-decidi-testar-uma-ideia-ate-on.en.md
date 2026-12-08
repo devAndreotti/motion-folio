@@ -5,14 +5,14 @@ time: "16:19"
 description: "From narrative to technical architecture: how I am building a 3D psychological horror game set in 2003 with Godot 4, Blender and diegetic UI."
 tags: [godot, gamedev, indiegame, blender, horror]
 draft: false
-source: cf0eb6b98df8
+source: 4ff88cae8764
 ---
 
 *Originally published on [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7512846421105139712/) on 10/10/2026.*
 
 I decided to test an idea that seemed improbable: how far could I go building an original 3D game by combining modern developer workflows, generative AI tools for fast prototyping, and open-source game engines.
 
-What began as a weekend experiment has turned into my most ambitious project: **Memory Apartment**.
+What began as a weekend experiment has turned into my most ambitious project: **[Memory Apartment](https://memoryapartment.com/en/)**.
 
 ## The meeting ground of narrative and engineering
 
