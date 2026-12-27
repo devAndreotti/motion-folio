@@ -40,17 +40,18 @@ describe("NowSection", () => {
     }
   });
 
-  it("opens Memory Apartment's TV in a dialog instead of linking to its site", () => {
+  it("opens Memory Apartment's TV in a dialog, and links to the game's site from the card and the dialog", () => {
     renderNow();
     const project = NOW_PROJECTS.find((x) => x.tv)!;
     expect(project.href).toBeUndefined();
     expect(screen.queryByRole("link", { name: new RegExp(project.title) })).toBeNull();
+    expect(screen.getByRole("link", { name: "Site do jogo: memoryapartment.com" }).getAttribute("href")).toBe("https://memoryapartment.com/");
     const card = screen.getByRole("button", { name: new RegExp(project.title) }).closest(".nc") as HTMLElement;
     expect(within(card).getByText("código privado")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: new RegExp(project.title) }));
     const dialog = screen.getByRole("dialog", { name: /TV de/ });
     expect(within(dialog).getByRole("img", { name: /Tela da TV/ })).toBeTruthy();
-    expect(dialog.querySelector("a[href]")).toBeNull();
+    expect(within(dialog).getByRole("link", { name: /Site do jogo/ }).getAttribute("href")).toBe("https://memoryapartment.com/");
     fireEvent.click(within(dialog).getByRole("button", { name: "Fechar" }));
     expect(screen.queryByRole("dialog")).toBeNull();
   });

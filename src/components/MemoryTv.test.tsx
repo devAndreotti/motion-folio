@@ -31,24 +31,25 @@ describe("MemoryTv", () => {
   });
   afterEach(() => vi.restoreAllMocks());
 
-  it("starts on the under-construction error screen, with no picture", () => {
+  it("starts on channel 03, the teaser still to come", () => {
     renderTv();
-    expect(screenEl().getAttribute("aria-label")).toBe("Tela da TV: ERRO · EM CONSTRUÇÃO");
-    expect(screen.getByText("EM CONSTRUÇÃO")).toBeTruthy();
-    expect(screenEl().querySelector("img")).toBeNull();
-    expect(screen.getByText("CH 03 · ERRO · EM CONSTRUÇÃO")).toBeTruthy();
+    expect(screenEl().getAttribute("aria-label")).toBe("Tela da TV: FITA 03 · TEASER");
+    expect(screen.getByText("TEASER · EM BREVE")).toBeTruthy();
+    expect(screenEl().querySelector("img.mtv-bg")?.getAttribute("src")).toBe("./now/tv/teaser.webp");
+    expect(screen.getByText("CH 03 · FITA 03 · TEASER")).toBeTruthy();
   });
 
   it("changes channel with the + key, the dial and the − key, and wraps around", () => {
     renderTv();
     fireEvent.click(next());
-    expect(screenEl().getAttribute("aria-label")).toBe("Tela da TV: A PONTE");
-    expect((screenEl().querySelector("img.mtv-bg") as HTMLImageElement).getAttribute("src")).toBe("./now/tv/ponte.webp");
-    expect(screen.queryByText("EM CONSTRUÇÃO")).toBeNull();
+    expect(screenEl().getAttribute("aria-label")).toBe("Tela da TV: CÂM. HALL 3º AND.");
+    expect(screenEl().querySelector("img.mtv-bg")?.getAttribute("src")).toBe("./now/tv/cam-pt.webp");
+    expect(screen.getByText("● REC")).toBeTruthy();
+    expect(screen.queryByText("TEASER · EM BREVE")).toBeNull();
     fireEvent.click(screen.getAllByRole("button", { name: "Próximo canal" })[0]); // the dial
-    expect(screenEl().getAttribute("aria-label")).toBe("Tela da TV: ERRO · EM CONSTRUÇÃO");
+    expect(screenEl().getAttribute("aria-label")).toBe("Tela da TV: FITA 03 · TEASER");
     fireEvent.click(screen.getByRole("button", { name: "Canal anterior" }));
-    expect(screenEl().getAttribute("aria-label")).toBe("Tela da TV: A PONTE");
+    expect(screenEl().getAttribute("aria-label")).toBe("Tela da TV: CÂM. HALL 3º AND.");
   });
 
   it("turns the dial a step per change, and flashes the screen on every one", () => {

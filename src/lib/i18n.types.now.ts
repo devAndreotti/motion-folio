@@ -35,13 +35,14 @@ export interface NowStrings {
     next: string;
     prev: string;
     knob: string;
-    errTitle: string;
-    errSub: string;
+    teaserSoon: string;
+    camNote: string;
+    /** Link to the game's own site. */
+    site: string;
     osdDate: string;
-    osdError: string;
-    bridgeAlt: string;
-    channelError: string;
-    channelBridge: string;
+    osdRec: string;
+    channelTeaser: string;
+    channelCam: string;
     tvOn: string;
     tvOff: string;
     soundOn: string;
