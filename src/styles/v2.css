@@ -149,6 +149,7 @@ html.booting .rv { animation-play-state: paused; }
 .nc-d:not(.open) { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .nc-card { position: relative; }
 /* the card's own click target: covers the card, under the text and the "ler mais" button */
+.nc-site { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .nc-cover { position: absolute; inset: 0; z-index: 0; margin: 0; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
 .nc-cover:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
 .nc-card .nc-more { position: relative; z-index: 1; }

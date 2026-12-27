@@ -14,6 +14,8 @@ export interface NowProject {
   linkLabel?: string;
   /** The card opens Memory Apartment's TV, not a site. */
   tv?: boolean;
+  /** The game's own site, linked next to the TV. */
+  site?: { pt: string; en: string; label: string };
   /** Repo is private -- the card links to the public site instead. */
   privateCode?: boolean;
   /** Screenshot in public/now; cards without one draw their own visual. */
@@ -23,7 +25,7 @@ export interface NowProject {
 }
 
 /** When this list was last reviewed (ISO date); shown under the section subtitle. Update it with the list. */
-export const NOW_UPDATED = '2026-10-28';
+export const NOW_UPDATED = '2026-12-27';
 
 // What's on the workbench right now, newest first. Taken from the GitHub
 // account in Oct 2026: private repos only ever link to their public site.
@@ -39,6 +41,7 @@ export const NOW_PROJECTS: NowProject[] = [
     },
     tags: ['Godot 4', 'GDScript', 'Blender'],
     tv: true,
+    site: { pt: 'https://memoryapartment.com/', en: 'https://memoryapartment.com/en/', label: 'memoryapartment.com' },
     privateCode: true,
     image: './now/memory-apartment.webp',
   },

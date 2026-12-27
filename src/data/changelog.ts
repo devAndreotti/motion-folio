@@ -13,6 +13,15 @@ export interface ChangelogEntry {
 // Add the new entries here in the same PR that makes the change.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: 'tv-nova',
+    date: '2026-12-27',
+    title: { pt: 'TV nova e link do site do Memory Apartment', en: 'New TV and a link to the Memory Apartment site' },
+    text: {
+      pt: 'A TV da seção Agora agora é a mesma do site do jogo, com o teaser e a câmera do hall, e o card leva ao memoryapartment.com.',
+      en: "The TV in Now is now the one from the game's site, with the teaser and the hall camera, and the card links to memoryapartment.com.",
+    },
+  },
+  {
     id: 'privacidade-novo-desenho',
     date: '2026-10-16',
     title: { pt: 'Privacidade com desenho novo', en: 'Privacy page redesigned' },

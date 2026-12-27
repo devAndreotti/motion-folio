@@ -19,12 +19,12 @@ const savedSound = () => {
 };
 
 /**
- * The tube TV of Memory Apartment, with its own dial, +/- keys and power button: the error screen ("under
- * construction") and the bridge. Taken from the game's site and trimmed to the two channels, with its own sounds (the
+ * The tube TV of Memory Apartment, with its own dial, +/- keys and power button: the teaser still to come (03) and the
+ * third-floor hall camera (17). Taken from the game's site and trimmed to the two channels, with its own sounds (the
  * only ones on this site) and no links. The antenna and the screen can be touched.
  */
 const MemoryTv = () => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const tv = t.now.tv;
   const [ch, setCh] = useState(0);
   const [turns, setTurns] = useState(0); // the knob keeps turning the same way, so it counts steps, not channels
@@ -38,10 +38,10 @@ const MemoryTv = () => {
   const fx = useRef<HTMLCanvasElement>(null);
   const timers = useRef<{ boot?: ReturnType<typeof setTimeout>; hit?: ReturnType<typeof setTimeout> }>({});
   const channel = TV_CHANNELS[ch];
-  const label = channel.kind === 'error' ? tv.channelError : tv.channelBridge;
+  const label = channel.kind === 'teaser' ? tv.channelTeaser : tv.channelCam;
 
   // a hit (the antenna, a knock) fills the screen with static for a moment, whatever channel it is on
-  useTvFx(fx, hit || channel.kind === 'error' ? 'snow' : 'grain', !off);
+  useTvFx(fx, hit ? 'snow' : 'grain', !off);
 
   // the hum starts once the recordings are in, so it is the game's own CRT and not the synthesized stand-in
   useEffect(() => {
@@ -71,7 +71,7 @@ const MemoryTv = () => {
     setCh(next);
     setTurns((n) => n + step);
     setZap((z) => (z === 'za' ? 'zb' : 'za')); // alternating the class restarts the flash
-    setLive(`CH ${TV_CHANNELS[next].num}: ${TV_CHANNELS[next].kind === 'error' ? tv.channelError : tv.channelBridge}`);
+    setLive(`CH ${TV_CHANNELS[next].num}: ${TV_CHANNELS[next].kind === 'teaser' ? tv.channelTeaser : tv.channelCam}`);
     if (off) power();
     else click();
   };
@@ -110,29 +110,42 @@ const MemoryTv = () => {
     <div className="mtv-wrap">
       <div className="mtv">
         <button type="button" className={`mtv-ant${wobble ? ` ${wobble}` : ''}`} aria-label={tv.antenna} onClick={() => touch('ant')}>
-          <i />
-          <i />
+          <i>
+            <span />
+          </i>
+          <i>
+            <span />
+          </i>
           <b />
         </button>
         <div className="mtv-cab">
           <div className="mtv-bezel">
             <div className={crt} role="img" aria-label={tv.screenAria(label)}>
-              {channel.kind === 'bridge' ? (
-                <img className="mtv-bg" src="./now/tv/ponte.webp" alt="" draggable={false} />
+              {channel.kind === 'teaser' ? (
+                <>
+                  <img className="mtv-bg" src="./now/tv/teaser.webp" alt="" draggable={false} />
+                  <span className="mtv-vhs" aria-hidden="true">
+                    <i />
+                    <b />
+                  </span>
+                  <span className="mtv-soon">
+                    <img src="./now/tv/play.webp" alt="" draggable={false} />
+                    <span>{tv.teaserSoon}</span>
+                  </span>
+                </>
               ) : (
                 <>
-                  <span className="mtv-snow" />
-                  <span className="mtv-nosig">
-                    <b>{tv.errTitle}</b>
-                    <small>{tv.errSub}</small>
-                  </span>
+                  <img className="mtv-bg cam" src={`./now/tv/cam-${lang}.webp`} alt="" draggable={false} />
+                  <span className="mtv-camnote">{tv.camNote}</span>
                 </>
               )}
               <canvas ref={fx} className="mtv-fx" width={160} height={120} aria-hidden="true" />
               <span className="mtv-scan" />
-              <span className={`mtv-osd${channel.kind === 'error' ? ' red' : ''}`} style={{ left: '7%', top: '7%' }}>
-                {channel.kind === 'error' ? tv.osdError : '▶'}
-              </span>
+              {channel.kind === 'cam' && (
+                <span className="mtv-osd red" style={{ left: '7%', top: '7%' }}>
+                  {tv.osdRec}
+                </span>
+              )}
               <span className="mtv-osd" style={{ right: '7%', top: '7%' }}>
                 CH {channel.num}
               </span>
@@ -149,7 +162,7 @@ const MemoryTv = () => {
             </div>
           </div>
           <div className="mtv-panel">
-            <span className="mtv-brand">AURORA</span>
+            <img className="mtv-brand" src="./now/tv/aurora.webp" alt="Aurora" width={272} height={67} />
             <span className="mtv-led" aria-hidden="true">
               {off ? '--' : channel.num}
             </span>
