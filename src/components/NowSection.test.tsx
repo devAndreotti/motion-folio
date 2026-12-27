@@ -45,7 +45,7 @@ describe("NowSection", () => {
     const project = NOW_PROJECTS.find((x) => x.tv)!;
     expect(project.href).toBeUndefined();
     expect(screen.queryByRole("link", { name: new RegExp(project.title) })).toBeNull();
-    expect(screen.getByRole("link", { name: "memoryapartment.com" }).getAttribute("href")).toBe("https://memoryapartment.com/");
+    expect(screen.getByRole("link", { name: "Site do jogo: memoryapartment.com" }).getAttribute("href")).toBe("https://memoryapartment.com/");
     const card = screen.getByRole("button", { name: new RegExp(project.title) }).closest(".nc") as HTMLElement;
     expect(within(card).getByText("código privado")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: new RegExp(project.title) }));

@@ -55,8 +55,8 @@ const ProjectCard = ({ p, lang, onOpenTv }: { p: NowProject; lang: Lang; onOpenT
           {p.tv ? t.now.tv.open : p.linkLabel}
           {p.tv ? <Tv className="ic s" /> : <ArrowUpRight className="ic s" />}
           {p.site && (
-            <a className="nc-site" href={p.site[lang]} target="_blank" rel="noopener noreferrer" onClick={() => track(`now-site-${p.id}`)}>
-              {p.site.label}
+            <a className="nc-site" aria-label={`${t.now.tv.site}: ${p.site.label}`} href={p.site[lang]} target="_blank" rel="noopener noreferrer" onClick={() => track(`now-site-${p.id}`)}>
+              Site
               <ArrowUpRight className="ic s" />
             </a>
           )}

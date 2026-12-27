@@ -32,7 +32,7 @@ export const NOW_UPDATED = '2026-12-27';
 export const NOW_PROJECTS: NowProject[] = [
   {
     id: 'memory-apartment',
-    title: 'Memory Apartment · em desenvolvimento',
+    title: 'Memory Apartment',
     status: { pt: 'Em desenvolvimento', en: 'In development' },
     meta: { pt: 'PC · 2027', en: 'PC · 2027' },
     pitch: {
